@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Image Vault Pro · Local Cryptographic File Protection</title>
+  <meta name="description" content="A zero-server AES-256-GCM image and file encryption tool." />
+  <style>
+    :root{
+      --bg:#090b10;--panel:#111722;--panel2:#0d121b;--line:#253044;--text:#e8edf6;--muted:#8f9bb2;
+      --accent:#7aa2ff;--accent2:#9cc3ff;--danger:#ff6b6b;--ok:#55d68b;--warn:#f2c94c;--shadow:0 20px 70px rgba(0,0,0,.42);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top left,#17223a 0,#090b10 38%,#050608 100%);color:var(--text);font-family:var(--sans);min-height:100vh} 
+    .shell{max-width:1180px;margin:0 auto;padding:30px 18px 50px}.top{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:22px}.brand{display:flex;gap:14px;align-items:center}.mark{width:46px;height:46px;border:1px solid #40506d;border-radius:14px;background:linear-gradient(145deg,#1c2738,#0b0f16);display:grid;place-items:center;box-shadow:var(--shadow)}.mark svg{width:25px}.brand h1{font-size:22px;margin:0;letter-spacing:.2px}.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}.badge{border:1px solid #33425c;background:rgba(122,162,255,.08);border-radius:999px;padding:8px 12px;color:#cddaff;font:12px var(--mono)}
+    .hero{border:1px solid var(--line);background:linear-gradient(180deg,rgba(17,23,34,.94),rgba(10,14,22,.96));border-radius:24px;padding:24px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-bottom:18px}.hero h2{font-size:34px;line-height:1.05;margin:0 0 12px}.hero p{color:var(--muted);line-height:1.65;margin:0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{border:1px solid #27334a;background:#0b1018;border-radius:16px;padding:14px}.stat b{display:block;font-size:20px}.stat span{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:360px 1fr;gap:18px}.card{border:1px solid var(--line);background:rgba(13,18,27,.92);border-radius:22px;padding:18px;box-shadow:var(--shadow)}.card h3{margin:0 0 14px;font-size:16px}.field{margin-bottom:14px}label{display:block;color:#cdd5e5;font-size:13px;margin-bottom:7px}input,select{width:100%;background:#080c12;border:1px solid #2a354a;color:var(--text);border-radius:12px;padding:12px;font:14px var(--sans);outline:none}input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(122,162,255,.12)}input[type=file]{padding:10px}.drop{border:1px dashed #3a4963;background:linear-gradient(180deg,#0c121c,#080c12);border-radius:18px;padding:22px;text-align:center;margin-bottom:14px}.drop strong{display:block;margin-bottom:5px}.drop small{color:var(--muted)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.btn{border:0;border-radius:13px;padding:13px 14px;font-weight:700;cursor:pointer;color:#07101f;background:linear-gradient(180deg,#a8c5ff,#6e98ff)}.btn.secondary{background:#182133;color:#d8e2f5;border:1px solid #34435d}.btn:disabled{opacity:.45;cursor:not-allowed}.hint{color:var(--muted);font-size:12px;line-height:1.55}.meter{height:8px;background:#111827;border-radius:999px;overflow:hidden;border:1px solid #27334a}.meter i{display:block;height:100%;width:0;background:var(--danger);transition:.2s}.checks{display:grid;gap:9px}.check{display:flex;gap:10px;align-items:flex-start;color:#b9c3d5;font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);margin-top:5px;flex:none}.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--danger)}.log{height:330px;overflow:auto;background:#06090e;border:1px solid #202a3c;border-radius:16px;padding:12px;font:12px/1.6 var(--mono);color:#bcc7db;white-space:pre-wrap}.table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}.table th,.table td{border-bottom:1px solid #202a3c;padding:10px;text-align:left;color:#c8d1e2}.table th{color:#8f9bb2;font-size:12px}.pill{font:11px var(--mono);border:1px solid #33425c;border-radius:999px;padding:4px 7px;color:#cddaff;background:#0d1421}.footer{margin-top:18px;color:#778398;font-size:12px;text-align:center}.toggle{display:flex;align-items:center;gap:8px;color:#cdd5e5;font-size:13px;margin:8px 0}.toggle input{width:auto}.kbd{font-family:var(--mono);background:#151d2b;border:1px solid #2d3b54;border-radius:6px;padding:2px 5px;color:#dce6f7}@media(max-width:900px){.hero,.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.hero h2{font-size:28px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="top">
+      <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M6 10V8a6 6 0 1 1 12 0v2" stroke="#9cc3ff" stroke-width="2"/><rect x="4" y="10" width="16" height="11" rx="3" stroke="#e8edf6" stroke-width="2"/><path d="M12 15v2" stroke="#9cc3ff" stroke-width="2" stroke-linecap="round"/></svg></div><div><h1>Image Vault Pro</h1><p>Local cryptographic protection for images and files</p></div></div>
+      <div class="badge">ZERO-SERVER · AES-256-GCM · WEB CRYPTO</div>
+    </section>
+
+    <section class="hero">
+      <div><h2>Serious local encryption, not decorative pixel scrambling.</h2><p>Encrypt images or normal files in your browser with authenticated encryption, high-iteration key derivation, optional keyfile protection, metadata sealing, and integrity verification. No upload. No account. No external dependencies.</p></div>
+      <div class="stats"><div class="stat"><b>AES-256-GCM</b><span>Authenticated encryption</span></div><div class="stat"><b>PBKDF2</b><span>Configurable hardening</span></div><div class="stat"><b>SHA-256</b><span>Fingerprint verification</span></div><div class="stat"><b>.ivault</b><span>Portable encrypted format</span></div></div>
+    </section>
+
+    <section class="grid">
+      <aside class="card">
+        <h3>Encryption Console</h3>
+        <div class="drop"><strong>Select images or files</strong><small>Batch mode supported. Everything runs locally.</small><input id="files" type="file" multiple></div>
+        <div class="field"><label>Password</label><input id="password" type="password" placeholder="Use a long unique passphrase"></div>
+        <div class="field"><label>Confirm password</label><input id="confirm" type="password" placeholder="Required for encryption"></div>
+        <div class="field"><div class="meter"><i id="meter"></i></div><p id="score" class="hint">Password strength: not evaluated</p></div>
+        <div class="row"><div class="field"><label>KDF profile</label><select id="profile"><option value="600000">Standard · 600k</option><option value="1200000" selected>Strong · 1.2M</option><option value="2200000">Paranoid · 2.2M</option></select></div><div class="field"><label>Operation</label><select id="mode"><option value="encrypt">Encrypt to .ivault</option><option value="decrypt">Decrypt .ivault</option></select></div></div>
+        <label class="toggle"><input id="hideName" type="checkbox" checked> Hide original filename inside encrypted payload</label>
+        <label class="toggle"><input id="keyfileOn" type="checkbox"> Require additional keyfile material</label>
+        <div class="field" id="keyfileBox" style="display:none"><label>Keyfile</label><input id="keyfile" type="file"><p class="hint">Any file can be used. Losing it makes decryption impossible.</p></div>
+        <div class="btns"><button class="btn" id="run">Run operation</button><button class="btn secondary" id="clear">Clear log</button></div>
+        <p class="hint">Tip: keep the original unencrypted file only until you confirm decryption works. Also clear OS thumbnails and cloud backups if needed.</p>
+      </aside>
+
+      <section class="card">
+        <h3>Security Status</h3>
+        <div class="checks" id="checks"></div>
+        <table class="table"><thead><tr><th>Control</th><th>Status</th><th>Purpose</th></tr></thead><tbody>
+          <tr><td><span class="pill">AES-GCM</span></td><td>Enabled</td><td>Confidentiality + tamper detection</td></tr>
+          <tr><td><span class="pill">Random salt/IV</span></td><td>Per file</td><td>Prevents repeated-output patterns</td></tr>
+          <tr><td><span class="pill">Keyfile</span></td><td id="keyfileStatus">Optional</td><td>Second factor for decryption</td></tr>
+          <tr><td><span class="pill">Metadata seal</span></td><td>Enabled</td><td>Filename/type/checksum protected inside payload</td></tr>
+        </tbody></table>
+        <h3 style="margin-top:18px">Operation Log</h3>
+        <div class="log" id="log">Ready. Select files, enter a password, then run encryption or decryption.</div>
+      </section>
+    </section>
+    <p class="footer">Image Vault Pro is a static web app. For highest assurance, run it offline from a trusted copy and avoid browser extensions.</p>
+  </main>
+<script>
+const $=id=>document.getElementById(id); const enc=new TextEncoder(); const dec=new TextDecoder();
+const log=(m)=>{$('log').textContent+='\n'+m;$('log').scrollTop=$('log').scrollHeight};
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))); const fromB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const concat=(...arrs)=>{let n=arrs.reduce((s,a)=>s+a.length,0),r=new Uint8Array(n),o=0;for(const a of arrs){r.set(a,o);o+=a.length}return r};
+async function sha256(buf){return b64(await crypto.subtle.digest('SHA-256',buf))}
+async function keyfileBytes(){const f=$('keyfile').files[0]; return f?new Uint8Array(await f.arrayBuffer()):new Uint8Array(0)}
+async function derive(password,salt,iters,kfb){const base=concat(enc.encode(password),kfb); const material=await crypto.subtle.importKey('raw',base,'PBKDF2',false,['deriveKey']); return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iters,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+function nameOut(name){return name.replace(/\.[^.]+$/,'')+'.ivault'}
+function download(name,data,type='application/octet-stream'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function strength(p){let s=0;if(p.length>=12)s++;if(p.length>=16)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^\w\s]/.test(p))s++;return s}
+function refresh(){const p=$('password').value, s=strength(p), w=[0,20,40,62,82,100][s]||0; $('meter').style.width=w+'%'; $('meter').style.background=s<3?'var(--danger)':s<5?'var(--warn)':'var(--ok)'; $('score').textContent='Password strength: '+(['not evaluated','very weak','weak','acceptable','strong','very strong'][s]||'not evaluated'); $('keyfileBox').style.display=$('keyfileOn').checked?'block':'none'; $('keyfileStatus').textContent=$('keyfileOn').checked?'Required':'Optional'; const checks=[['Browser Web Crypto available',!!crypto.subtle],['Password length 16+ characters',p.length>=16],['Confirm password matches',$('confirm').value && p===$('confirm').value],['Keyfile second factor enabled',$('keyfileOn').checked],['Secure filename mode enabled',$('hideName').checked]]; $('checks').innerHTML=checks.map(([t,ok])=>`<div class="check"><span class="dot ${ok?'ok':'warn'}"></span><span>${t}</span></div>`).join('')}
+['password','confirm','keyfileOn','hideName'].forEach(id=>$(id).addEventListener('input',refresh));$('keyfileOn').addEventListener('change',refresh);$('clear').onclick=()=>{$('log').textContent='Log cleared.'};
+async function encryptFile(file){const p=$('password').value;if(p!==$('confirm').value)throw Error('Password confirmation does not match.'); const iters=+$('profile').value,salt=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12)),kfb=await keyfileBytes(); if($('keyfileOn').checked&&!kfb.length) throw Error('Keyfile mode is enabled but no keyfile was selected.'); const key=await derive(p,salt,iters,kfb); const buf=new Uint8Array(await file.arrayBuffer()); const meta={name:$('hideName').checked?'protected-file':file.name,realName:file.name,type:file.type||'application/octet-stream',size:file.size,created:new Date().toISOString(),sha256:await sha256(buf)}; const metaBytes=enc.encode(JSON.stringify(meta)); const len=new Uint8Array(4); new DataView(len.buffer).setUint32(0,metaBytes.length); const plain=concat(len,metaBytes,buf); const cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode('IVAULT-PRO-v2')},key,plain)); const pack={magic:'IVAULT-PRO',version:2,kdf:'PBKDF2-SHA-256',cipher:'AES-256-GCM',iterations:iters,salt:b64(salt),iv:b64(iv),keyfile:$('keyfileOn').checked,payload:b64(cipher)}; const out=JSON.stringify(pack,null,2); download(nameOut(file.name),out,'application/json'); log('ENCRYPTED  '+file.name+'  sha256='+meta.sha256.slice(0,22)+'…');}
+async function decryptFile(file){const p=$('password').value,kfb=await keyfileBytes(); const pack=JSON.parse(dec.decode(await file.arrayBuffer())); if(pack.magic!=='IVAULT-PRO') throw Error(file.name+' is not an Image Vault Pro file.'); if(pack.keyfile&&!kfb.length) throw Error('This file requires the original keyfile.'); const key=await derive(p,fromB64(pack.salt),pack.iterations,kfb); const plain=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(pack.iv),additionalData:enc.encode('IVAULT-PRO-v2')},key,fromB64(pack.payload))); const dv=new DataView(plain.buffer,plain.byteOffset,plain.byteLength),ml=dv.getUint32(0); const meta=JSON.parse(dec.decode(plain.slice(4,4+ml))); const bytes=plain.slice(4+ml); const check=await sha256(bytes); if(check!==meta.sha256) throw Error('Checksum mismatch after decryption.'); download(meta.realName||meta.name,bytes,meta.type); log('DECRYPTED  '+(meta.realName||meta.name)+'  verified sha256='+check.slice(0,22)+'…');}
+$('run').onclick=async()=>{try{const files=[...$('files').files]; if(!files.length) throw Error('No files selected.'); if(!$('password').value) throw Error('Password is empty.'); $('run').disabled=true; log('\nStarting '+$('mode').value+' for '+files.length+' file(s)…'); for(const f of files){try{$('mode').value==='encrypt'?await encryptFile(f):await decryptFile(f)}catch(e){log('FAILED     '+f.name+'  '+e.message)}} log('Operation complete.')}catch(e){log('ERROR      '+e.message)}finally{$('run').disabled=false;refresh()}}; refresh();
+</script>
+</body>
+</html>
